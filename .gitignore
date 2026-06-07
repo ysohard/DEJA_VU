@@ -1,0 +1,35 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# --- Data & outputs (大文件不入库) ---
+data/
+outputs/
+replication/
+*.xdf
+*.h5
+*.hdf5
+*.db
+*.xlsx
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- CLAUDE 相关文件一律不入库(含服务器凭据,不分享) ---
+CLAUDE.md
+CLAUDE.local.md
+CLAUDE.*.md
+.claude/
+
+# --- 服务器凭据:绝不入库 ---
+scripts/server.env
+
+# --- 从服务器拉回的产物/日志 ---
+logs/
