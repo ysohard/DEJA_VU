@@ -12,8 +12,11 @@ remote "
   set -e
   mkdir -p $REMOTE_DIR/logs
   cd $REMOTE_DIR
-  export DEJA_VU_ROOT=$REMOTE_ROOT
+  for base in \$HOME/miniconda3 /root/miniconda3 /opt/conda; do
+    [ -f \"\$base/etc/profile.d/conda.sh\" ] && CONDA_SH=\"\$base/etc/profile.d/conda.sh\" && break
+  done
+  [ -z \"\${CONDA_SH:-}\" ] && { echo '✗ 找不到 conda'; exit 1; }
   tmux has-session -t $SESSION 2>/dev/null && { echo '会话已存在,先 stop 再跑'; exit 1; }
-  tmux new-session -d -s $SESSION \"cd $REMOTE_DIR && export DEJA_VU_ROOT=$REMOTE_ROOT && python -u $SCRIPT 2>&1 | tee $LOG\"
+  tmux new-session -d -s $SESSION \"cd $REMOTE_DIR && source \$CONDA_SH && conda activate dissertation && export DEJA_VU_ROOT=$REMOTE_ROOT && python -u $SCRIPT 2>&1 | tee $LOG\"
 "
 echo "✓ 已启动。看进度: ./scripts/status.sh   或  ./scripts/status.sh $SESSION"
