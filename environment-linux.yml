@@ -20,3 +20,9 @@ dependencies:
       - pyxdf==1.17.0
       - h5py==3.13.0
       - openpyxl==3.1.5
+      # --- 动力学方向(dynamics 分支) ---
+      # 注:不要装 antropy——其依赖(EMD-signal/numba)会把 numpy 降到 1.26,
+      # 与 numpy-2.x 编译的 pandas/mne/scipy/h5py 冲突。熵/DFA 用 neurokit2 自带功能。
+      - scikit-learn==1.6.1
+      - neurokit2==0.2.10
+      - ewstools==2.1.2
