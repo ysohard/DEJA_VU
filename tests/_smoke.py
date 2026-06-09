@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from config_final import OUTPUT_DIR
 import dynamics.lib_dyn_io as io
 import dynamics.lib_dyn_features as ft

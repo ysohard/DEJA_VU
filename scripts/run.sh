@@ -17,6 +17,6 @@ remote "
   done
   [ -z \"\${CONDA_SH:-}\" ] && { echo '✗ 找不到 conda'; exit 1; }
   tmux has-session -t $SESSION 2>/dev/null && { echo '会话已存在,先 stop 再跑'; exit 1; }
-  tmux new-session -d -s $SESSION \"cd $REMOTE_DIR && source \$CONDA_SH && conda activate dissertation && export DEJA_VU_ROOT=$REMOTE_ROOT && python -u $SCRIPT 2>&1 | tee $LOG\"
+  tmux new-session -d -s $SESSION \"cd $REMOTE_DIR && source \$CONDA_SH && conda activate dissertation && export DEJA_VU_ROOT=$REMOTE_ROOT && python -u scripts/$SCRIPT 2>&1 | tee $LOG\"
 "
 echo "✓ 已启动。看进度: ./scripts/status.sh   或  ./scripts/status.sh $SESSION"

@@ -19,6 +19,9 @@ import seaborn as sns
 from mpl_toolkits.mplot3d import Axes3D
 from pathlib import Path
 
+# 让脚本从任意位置运行都能找到 src/ 下的 config_final 与 lib_*
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 # --- CONFIGURATION ---
 try:
     from config_final import DATABASE_PATH, RESULTS_DIR, PLOTS_DIR

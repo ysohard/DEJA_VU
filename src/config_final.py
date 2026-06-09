@@ -18,7 +18,7 @@ from pathlib import Path
 # 1. PATHS
 # =============================================================================
 
-# ROOT_DIR(数据根目录,下含 data/ 和 outputs/)不再写死。
+# ROOT_DIR(数据根目录,下含 data/ 和 results/)不再写死。
 # 通过环境变量 DEJA_VU_ROOT 指定,本地和服务器各设各的:
 #   本地:  export DEJA_VU_ROOT=/path/to/replication
 #   服务器:由 scripts/run.sh 自动注入(取自 server.env 的 REMOTE_ROOT)
@@ -27,8 +27,8 @@ _env_root = os.environ.get("DEJA_VU_ROOT")
 ROOT_DIR = Path(_env_root) if _env_root else Path(__file__).resolve().parent
 
 # 数据集实际布局(服务器):raw/ preprocessed/ segments/ 以及 data.xlsx、
-# deja_vu_database.db 都直接放在 ROOT_DIR 下,而非 data/ + outputs/ 的嵌套结构。
-# 下面按真实布局映射;本流水线"新生成"的产物仍统一放 outputs/(fetch.sh 拉回)。
+# deja_vu_database.db 都直接放在 ROOT_DIR 下,而非 data/ + results/ 的嵌套结构。
+# 下面按真实布局映射;本流水线"新生成"的产物仍统一放 results/(fetch.sh 拉回)。
 
 # --- 数据集已提供的输入(在 ROOT_DIR 根目录) ---
 DATA_DIR = ROOT_DIR / "raw"               # 原始 .xdf: raw/sub-P*/ses-S*/eeg/
@@ -37,8 +37,8 @@ DATABASE_PATH = ROOT_DIR / "deja_vu_database.db"
 PREPROCESSED_DIR = ROOT_DIR / "preprocessed"        # clean_*.h5
 L1_SEGMENTS_DIR = ROOT_DIR / "segments"             # 分段 h5(按 sub-P* 分子目录)
 
-# --- 本流水线新生成的产物(统一放 outputs/) ---
-OUTPUT_DIR = ROOT_DIR / "outputs"
+# --- 本流水线新生成的产物(统一放 results/) ---
+OUTPUT_DIR = ROOT_DIR / "results"
 CODE_DIR = ROOT_DIR / "code"
 DB_OUTPUT_DIR = DATABASE_PATH.parent
 PLOTS_DIR = OUTPUT_DIR / "plots_preprocessing"

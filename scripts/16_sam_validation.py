@@ -18,6 +18,9 @@ warnings.simplefilter(action='ignore', category=FutureWarning)
 # =============================================================================
 # 1. PATH CONFIGURATION
 # =============================================================================
+# 让脚本从任意位置运行都能找到 src/ 下的 config_final 与 lib_*
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 try:
     import config_final
     DATABASE_PATH = config_final.DATABASE_PATH

@@ -19,8 +19,10 @@ import numpy as np
 import sys
 import os
 
+# 让脚本从任意位置运行都能找到 src/ 下的 config_final 与 lib_*
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+
 try:
-    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
     from config_final import DATABASE_PATH, RESULTS_DIR
 except ImportError:
     # Fallback

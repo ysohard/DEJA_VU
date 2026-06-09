@@ -18,6 +18,10 @@ from datetime import datetime
 import sys
 import traceback
 
+# 让脚本从任意位置运行都能找到 src/ 下的 config_final 与 lib_*
+import pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+
 try:
     from config_final import DATABASE_PATH, L1_SEGMENTS_DIR
 except ImportError:

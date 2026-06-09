@@ -7,9 +7,9 @@ __pycache__/
 venv/
 env/
 
-# --- Data & outputs (大文件不入库) ---
+# --- Data & results (大文件不入库) ---
 data/
-outputs/
+results/
 replication/
 *.xdf
 *.h5

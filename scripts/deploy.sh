@@ -10,8 +10,10 @@ echo "→ 同步代码到服务器 ..."
 rsync_to \
   --exclude '.git/' \
   --exclude 'data/' \
-  --exclude 'outputs/' \
+  --exclude 'results/' \
   --exclude 'replication/' \
+  --exclude 'papers/' \
+  --exclude 'logs/' \
   --exclude 'CLAUDE*.md' \
   --exclude '.claude/' \
   --exclude '__pycache__/' \
